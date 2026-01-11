@@ -1,0 +1,164 @@
+<!-- Reporte de Listado de Productos - Estructura optimizada para PDF -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Listado de Productos</title>
+    <link rel="stylesheet" href="../../../components/styles/general.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/main.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/stock.css">
+    <style>
+        body {
+            background: #fff;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 60px;
+        }
+        .reporte-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #4ecb8f;
+            padding-bottom: 10px;
+        }
+        .reporte-header img {
+            width: 70px;
+            height: auto;
+            border-radius: 0;
+            object-fit: contain;
+            background: none;
+            box-shadow: none;
+        }
+        .reporte-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+        .reporte-info {
+            margin-bottom: 18px;
+            font-size: 15px;
+            color: #555;
+        }
+        .compact-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .compact-table th, .compact-table td {
+            padding: 15px;
+            font-size: 13px;
+            border: 1px solid #bbb;
+        }
+        .compact-table th {
+            background: #e9f7f1;
+            color: #222;
+        }
+        .compact-table tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+        .firma {
+            margin-top: 40px;
+            display: flex;
+            justify-content: flex-end;
+            color: #888;
+            font-size: 14px;
+        }
+        @media print {
+            .reporte-header img {
+                width: 50px;
+                height: 50px;
+            }
+            .firma {
+                margin-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reporte-header">
+        <img src="../../../resources/img/Inversiones Multimarcas TRC 1.png" alt="Logo">
+        <div class="reporte-title">Reporte de Listado de Productos</div>
+    </div>
+    <div class="reporte-info">
+        <strong>Fecha de generación:</strong> 27/06/2025<br>
+        <strong>Generado por:</strong> admin<br>
+    </div>
+    <table class="compact-table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Código</th>
+                <th>Categoría</th>
+                <th>Cantidad</th>
+                <th>Proveedor</th>
+                <th>Fecha de creación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Batería 12V</td>
+                <td>ACME</td>
+                <td>PowerMax</td>
+                <td>2024</td>
+                <td>BAT-001</td>
+                <td>Eléctricos</td>
+                <td>200</td>
+                <td>Distribuidora XYZ</td>
+                <td>2024-01-15</td>
+            </tr>
+            <tr>
+                <td>Filtro de aceite</td>
+                <td>OilPro</td>
+                <td>OP-200</td>
+                <td>2023</td>
+                <td>FIL-002</td>
+                <td>Motor</td>
+                <td>3</td>
+                <td>Lubricantes S.A.</td>
+                <td>2023-11-10</td>
+            </tr>
+            <tr>
+                <td>Pastillas de freno</td>
+                <td>BrakeMaster</td>
+                <td>BM-400</td>
+                <td>2022</td>
+                <td>FRE-003</td>
+                <td>Frenos</td>
+                <td>25</td>
+                <td>Repuestos Express</td>
+                <td>2022-08-05</td>
+            </tr>
+            <tr>
+                <td>Amortiguador trasero</td>
+                <td>SuspensionPro</td>
+                <td>SP-TRS</td>
+                <td>2023</td>
+                <td>SUS-004</td>
+                <td>Suspensión</td>
+                <td>40</td>
+                <td>AutoPartes S.A.</td>
+                <td>2023-03-22</td>
+            </tr>
+            <tr>
+                <td>Espejo retrovisor</td>
+                <td>VisionPlus</td>
+                <td>VP-MIR</td>
+                <td>2024</td>
+                <td>ESP-005</td>
+                <td>Carrocería</td>
+                <td>12</td>
+                <td>Refacciones Global</td>
+                <td>2024-04-18</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="firma">
+        ____________________________<br>
+        Responsable de Inventario
+    </div>
+</body>
+</html>

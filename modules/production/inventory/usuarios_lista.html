@@ -1,0 +1,246 @@
+<!-- Listado de Usuarios Registrados -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuarios</title>
+    <link rel="stylesheet" href="../../../components/styles/general.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/main.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/stock.css">
+    <style>
+        .compact-table th, .compact-table td {
+            padding: 10px;
+            font-size: 13px;
+            border: 1px solid #bbb;
+        }
+        .compact-table th {
+            background: #e9f7f1;
+            color: #222;
+        }
+        .compact-table tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+        .search-bar {
+            margin-bottom: 18px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .search-bar input {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .user-list-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            background: transparent;
+        }
+        .user-list-table th {
+            background: #4ecb8f;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 10px;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+        .user-list-table td {
+            background: #fff;
+            color: #222;
+            padding: 14px 10px;
+            border: none;
+            border-radius: 0 0 10px 10px;
+            font-size: 14px;
+            box-shadow: 0 2px 8px 0 #e0e0e0;
+            vertical-align: middle;
+        }
+        .user-list-table tr {
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .user-list-table tr:hover td {
+            box-shadow: 0 4px 16px 0 #b2f2dd;
+            transform: scale(1.01);
+        }
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #4ecb8f;
+            margin-right: 8px;
+        }
+        .user-name {
+            font-weight: 600;
+            color: #222;
+        }
+        .user-role {
+            background: #e9f7f1;
+            color: #4ecb8f;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .switch {
+          position: relative;
+          display: inline-block;
+          width: 38px;
+          height: 22px;
+        }
+        .switch input {display:none;}
+        .slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background-color: #ccc;
+          transition: .4s;
+          border-radius: 22px;
+        }
+        .slider:before {
+          position: absolute;
+          content: "";
+          height: 16px;
+          width: 16px;
+          left: 3px;
+          bottom: 3px;
+          background-color: white;
+          transition: .4s;
+          border-radius: 50%;
+        }
+        input:checked + .slider {
+          background-color: #4ecb8f;
+        }
+        input:checked + .slider:before {
+          transform: translateX(16px);
+        }
+    </style>
+</head>
+<body>
+    <aside>
+        <div class="logo-container">
+            <img src="../../../resources/img/Inversiones Multimarcas TRC 16.png" alt="Logo">
+        </div>
+        <nav class="nav-bar">
+            <ul class="list-element">
+                <li class="list-item"><a href="../../../modules/production/dashboard.html" class="link">Dashboard</a></li>
+                <li class="list-item">Inventario
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="productos.html" class="link">Stock</a></li>
+                        <li class="sublist-item"><a href="registrar.html" class="link">Nuevo producto</a></li>
+                        <li class="sublist-item"><a href="entrada.html" class="link">Entradas de productos</a></li>
+                        <li class="sublist-item"><a href="salidas.html" class="link">Salida de productos</a></li>
+                        <li class="sublist-item"><a href="movements.html" class="link">Movimientos</a></li>
+                    </ul>
+                </li>
+                <li class="list-item">Libro C/P
+                    <ul class="sublist">
+                        <li class="sublist-item" style="color: white;">Proveedores
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="#" class="link">Nuevo proveedor</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Listado</a></li>
+                    </ul>
+                </li>
+                      
+                    </ul>
+                </li>
+                <li class="list-item">Reportes</li>
+                <li class="list-item">Usuarios
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="formulario_usuario.html" class="link">Nuevo usuario</a></li>
+                        <li class="sublist-item"><a href="usuarios_lista.html" class="link">Lista de Usuarios</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <footer class="sidebar-footer">
+            <small style="color: #aaa; display: block; text-align: center; margin: 30px 0 10px 0; font-size: 12px;">&copy; 2025 Inversiones Multimarcas TRC. Todos los derechos reservados.</small>
+        </footer>
+    </aside>
+    <div class="content">
+        <header>
+            <div class="control-center">
+                <div class="user">
+                    <img src="../../../resources/ico/User.png" alt="Usuario">
+                    <div class="userInfo">
+                        <label for="" class="tag Username">Nombre de usuario</label>
+                        <div class="userFunctions">
+                            <p>ID: </p><label for="" class="id">12345678900</label>
+                        </div>
+                        <button type="button" class="exit">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="content-form animate-form-fadein" style="display: flex; flex-direction: column; align-items: center; min-height: 80vh;">
+            <div class="form-card" style="width: 600px; box-shadow: 0 4px 16px 0 #e0e0e0a4; border-radius: 14px; background: #ffffff98; padding: 30px; margin-top: 32px; margin-bottom: 10px;">
+                <div class="form-header" style="display: flex; align-items: center; justify-content: center;">
+                    <img src="../../../resources/img/Inversiones Multimarcas TRC 4.png" alt="icono" class="form-icon" style="width: 44px; height: 44px; margin-bottom: 0;">
+                </div>
+                <h2 class="form-title animate-form-slidein" style="text-align: center; margin-bottom: 14px; font-size: 1.3rem;">Lista de Usuarios</h2>
+                <div class="search-bar" style="justify-content: center; margin-bottom: 10px;">
+                    <input type="text" placeholder="Buscar por nombre, cédula o rol..." style="font-size: 13px;">
+                    <button class="btn" style="background: #4ecb8f; color: #ffffff; border: none; border-radius: 8px; padding: 5px 14px; font-size: 13px; cursor: pointer;">Buscar</button>
+                </div>
+            </div>
+            <div style="overflow-x: auto; margin-bottom: 0;">
+                <table class="stock-table compact-table" style="margin: 0 auto; min-width: 420px; max-width: 540px; font-size: 13px;">
+                    <thead>
+                            <tr>
+                                <th></th>
+                                <th>Nombre</th>
+                                <th>Cédula</th>
+                                <th>Teléfono</th>
+                                <th>Rol</th>
+                                <th>Activo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><img src="../../../resources/ico/User.png" class="user-avatar" alt="avatar"></td>
+                                <td><span class="user-name">Juan Pérez</span></td>
+                                <td>V-12345678</td>
+                                <td>0414-1234567</td>
+                                <td><span class="user-role">Administrador</span></td>
+                                <td>
+                                   
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img src="../../../resources/ico/User.png" class="user-avatar" alt="avatar"></td>
+                                <td><span class="user-name">María Gómez</span></td>
+                                <td>V-87654321</td>
+                                <td>0412-9876543</td>
+                                <td><span class="user-role">Usuario</span></td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img src="../../../resources/ico/User.png" class="user-avatar" alt="avatar"></td>
+                                <td><span class="user-name">Carlos Ruiz</span></td>
+                                <td>V-11223344</td>
+                                <td>0426-3344556</td>
+                                <td><span class="user-role">Usuario</span></td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

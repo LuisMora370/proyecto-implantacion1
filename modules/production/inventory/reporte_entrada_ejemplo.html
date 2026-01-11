@@ -1,0 +1,143 @@
+<!-- Reporte de Entradas de Productos - Estructura optimizada para PDF -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Entradas de Productos</title>
+    <link rel="stylesheet" href="../../../components/styles/general.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/main.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/stock.css">
+    <style>
+        body {
+            background: #fff;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 30px;
+        }
+        .reporte-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #4ecb8f;
+            padding-bottom: 10px;
+        }
+        .reporte-header img {
+            width: 70px;
+            height: auto;
+            border-radius: 0;
+            object-fit: contain;
+            background: none;
+            box-shadow: none;
+        }
+        .reporte-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+        .reporte-info {
+            margin-bottom: 18px;
+            font-size: 15px;
+            color: #555;
+        }
+        .compact-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .compact-table th, .compact-table td {
+            padding: 10px;
+            font-size: 13px;
+            border: 1px solid #bbb;
+        }
+        .compact-table th {
+            background: #e9f7f1;
+            color: #222;
+        }
+        .compact-table tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+        .firma {
+            margin-top: 40px;
+            display: flex;
+            justify-content: flex-end;
+            color: #888;
+            font-size: 14px;
+        }
+        @media print {
+            .reporte-header img {
+                width: 50px;
+                height: 50px;
+            }
+            .firma {
+                margin-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reporte-header">
+        <img src="../../../resources/img/Inversiones Multimarcas TRC 1.png" alt="Logo">
+        <div class="reporte-title">Reporte de Entradas de Productos</div>
+    </div>
+    <div class="reporte-info">
+        <strong>Fecha de generación:</strong> 27/06/2025<br>
+        <strong>Generado por:</strong> admin<br>
+        <strong>Rango de fechas:</strong> 20/06/2025 - 27/06/2025
+    </div>
+    <table class="compact-table">
+        <thead>
+            <tr>
+                <th>ID Entrada</th>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Código</th>
+                <th>Cantidad</th>
+                <th>Ubicación</th>
+                <th>Proveedor</th>
+                <th>Usuario</th>
+                <th>Observaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>101</td>
+                <td>2025-06-27</td>
+                <td>Monitor LG 24"</td>
+                <td>MON-001</td>
+                <td>10</td>
+                <td>Almacén Central</td>
+                <td>ElectroProveeduría</td>
+                <td>admin</td>
+                <td>Ingreso por compra</td>
+            </tr>
+            <tr>
+                <td>102</td>
+                <td>2025-06-26</td>
+                <td>Teclado Logitech K120</td>
+                <td>TEC-002</td>
+                <td>25</td>
+                <td>Almacén Secundario</td>
+                <td>Distribuciones ABC</td>
+                <td>jose</td>
+                <td>Reposición de stock</td>
+            </tr>
+            <tr>
+                <td>103</td>
+                <td>2025-06-25</td>
+                <td>Mouse Genius DX-110</td>
+                <td>MOU-003</td>
+                <td>30</td>
+                <td>Almacén Central</td>
+                <td>ElectroProveeduría</td>
+                <td>maria</td>
+                <td>Ingreso por compra</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="firma">
+        ____________________________<br>
+        Responsable de Inventario
+    </div>
+</body>
+</html>

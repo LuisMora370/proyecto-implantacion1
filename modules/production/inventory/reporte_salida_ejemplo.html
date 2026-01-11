@@ -1,0 +1,183 @@
+<!-- Reporte de Salidas de Productos - Estructura optimizada para PDF -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Salidas de Productos</title>
+    <link rel="stylesheet" href="../../../components/styles/general.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/main.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/stock.css">
+    <style>
+        body {
+            background: #fff;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 60px;
+        }
+        .reporte-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #4ecb8f;
+            padding-bottom: 10px;
+        }
+        .reporte-header img {
+            width: 70px;
+            height: auto;
+            border-radius: 0;
+            object-fit: contain;
+            background: none;
+            box-shadow: none;
+        }
+        .reporte-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+        .reporte-info {
+            margin-bottom: 18px;
+            font-size: 15px;
+            color: #555;
+        }
+        .compact-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .compact-table th, .compact-table td {
+            padding: 15px;
+            font-size: 13px;
+            border: 1px solid #bbb;
+        }
+        .compact-table th {
+            background: #e9f7f1;
+            color: #222;
+        }
+        .compact-table tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+        .firma {
+            margin-top: 40px;
+            display: flex;
+            justify-content: flex-end;
+            color: #888;
+            font-size: 14px;
+        }
+        .factura-destinatario {
+            margin-bottom: 18px;
+            font-size: 15px;
+            color: #555;
+        }
+        .total-factura {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        @media print {
+            .reporte-header img {
+                width: 50px;
+                height: 50px;
+            }
+            .firma {
+                margin-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reporte-header">
+        <img src="../../../resources/img/Inversiones Multimarcas TRC 1.png" alt="Logo">
+        <div class="reporte-title">Reporte de Salidas de Productos</div>
+    </div>
+    <div class="reporte-info">
+        <strong>Fecha de generación:</strong> 27/06/2025<br>
+        <strong>Generado por:</strong> admin<br>
+        <strong>Rango de fechas:</strong> 20/06/2025 - 27/06/2025
+    </div>
+    <div class="factura-destinatario">
+        <strong>Destinatario:</strong> Oficina Principal<br>
+        <strong>Ubicación:</strong> Almacén Central
+    </div>
+   <table class="compact-table">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Código</th>
+            <th>Cantidad</th>
+            <th>Ubicación</th>
+            <th>Precio Unitario</th>
+            <th>Total</th>
+            <th>Usuario</th>
+            <th>Fecha de salida</th>
+            <th>Observaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Batería 12V</td>
+            <td>BAT-001</td>
+            <td>10</td>
+            <td>Almacén Central</td>
+            <td>$50.00</td>
+            <td>$500.00</td>
+            <td>admin</td>
+            <td>2025-06-27</td>
+            <td>Salida para vehículo de empresa</td>
+        </tr>
+        <tr>
+            <td>Filtro de aceite</td>
+            <td>FIL-002</td>
+            <td>3</td>
+            <td>Almacén B</td>
+            <td>$5.00</td>
+            <td>$15.00</td>
+            <td>jose</td>
+            <td>2025-06-26</td>
+            <td>Mantenimiento preventivo</td>
+        </tr>
+        <tr>
+            <td>Pastillas de freno</td>
+            <td>FRE-003</td>
+            <td>4</td>
+            <td>Almacén C</td>
+            <td>$15.00</td>
+            <td>$60.00</td>
+            <td>maria</td>
+            <td>2025-06-25</td>
+            <td>Reemplazo por desgaste</td>
+        </tr>
+        <tr>
+            <td>Amortiguador trasero</td>
+            <td>SUS-004</td>
+            <td>2</td>
+            <td>Almacén D</td>
+            <td>$30.00</td>
+            <td>$60.00</td>
+            <td>carlos</td>
+            <td>2025-06-24</td>
+            <td>Envío a sucursal</td>
+        </tr>
+        <tr>
+            <td>Espejo retrovisor</td>
+            <td>ESP-005</td>
+            <td>1</td>
+            <td>Almacén E</td>
+            <td>$8.00</td>
+            <td>$8.00</td>
+            <td>ana</td>
+            <td>2025-06-23</td>
+            <td>Reposición por daño</td>
+        </tr>
+    </tbody>
+</table>
+<div class="total-factura">
+    Total general: $643.00
+</div>
+    <div class="firma">
+        ____________________________<br>
+        Responsable de Inventario
+    </div>
+</body>
+</html>

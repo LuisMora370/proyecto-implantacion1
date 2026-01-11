@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock</title>
+    <link rel="stylesheet" href="../../../components/styles/general.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/main.css">
+    <link rel="stylesheet" href="../../../components/styles/mainPage/stock.css">
+</head>
+<body>
+    <aside>
+        <div class="logo-container">
+            <img src="../../../resources/img/Inversiones Multimarcas TRC 16.png" alt="" srcset="">
+        </div>
+        <nav class="nav-bar">
+            <ul class="list-element">
+                <li class="list-item"><a href="#" class="link">Dashboard</a></li>
+                <li class="list-item">Inventario
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="#" class="link">Stock</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Nuevo producto</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Entradas de productos</a></li>
+                        <li class="sublist-item"><a href="#" class="link">salida de productos</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Movimientos</a></li>
+                    </ul>
+                </li>
+                <li class="list-item">Libro C/P
+                    <ul class="sublist">
+                       <li class="sublist-item" style="color: white;">Proveedores
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="#" class="link">Nuevo proveedor</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Listado</a></li>
+                    </ul>
+                </li>
+                    </ul>
+                </li>
+                <li class="list-item">Reportes
+                </li>
+                <li class="list-item">Usuarios
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="#" class="link">Nuevo usuario</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Lista de Usuarios</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <footer class="sidebar-footer">
+            <small style="color: #aaa; display: block; text-align: center; margin: 30px 0 10px 0; font-size: 12px;">&copy; 2025 Inversiones Multimarcas TRC. Todos los derechos reservados.</small>
+        </footer>
+    </aside>
+    <div class="content">
+        <header>
+            <div class="control-center">
+                <div class="user">
+                    <img src="../../../resources/ico/User.png" alt="" srcset="">
+                    <div class="userInfo">
+                        <label for="" class="tag Username">Nombre de usuario</label>
+                        <div class="userFunctions">
+                            <p>ID: </p><label for="" class="id">12345678900</label>
+                        </div>
+                        <button type="button" class="exit">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="form-card">
+            <div class="form-header">
+                <img src="../../../resources/img/Inversiones Multimarcas TRC 4.png" alt="icono" class="form-icon" style="width: 80px; margin: 0 auto; display: block;">
+            </div>
+            <h2 class="form-title animate-form-slidein">Listado de Inventario</h2>
+            <div class="filter-bar" style="margin-bottom: 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <input type="text" id="buscar-movimiento" placeholder="Buscar por producto, código o proveedor..." style="padding: 7px 12px; border-radius: 8px; border: 1px solid #ccc; min-width: 180px;">
+                <select id="filtrar-tipo" style="padding: 7px 12px; border-radius: 8px; border: 1px solid #ccc;">
+                    <option value="">Todas las categorías</option>
+                    <option value="motor">Motor</option>
+                    <option value="transmision">Transmisión</option>
+                    <option value="suspension">Suspensión</option>
+                    <option value="frenos">Frenos</option>
+                    <option value="carroceria">Carrocería</option>
+                    <option value="electricos">Eléctricos</option>
+                    <option value="accesorios">Accesorios</option>
+                    <option value="otros">Otros</option>
+                </select>
+
+                 <input type="date" id="filtrar-fecha" style="padding: 7px 12px; border-radius: 8px; border: 1px solid #ccc;">   
+                <button type="button" style="display: flex; align-items: center; gap: 8px; padding: 8px 18px; background: #1976d2; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 8px rgba(30,136,229,0.08); transition: background 0.2s;">
+                    <!-- Icono moderno de reporte (descargar/archivo) SVG -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><rect x="3" y="3" width="18" height="14" rx="2" ry="2"/><path d="M16 21v-4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4"/><polyline points="12 17 12 21"/><polyline points="9 21 15 21"/></svg>
+                    Generar reporte
+                </button>
+            
+            </div>
+        </div>
+        <h1 style="text-align: center; color: white;"></h1>
+        <table class="stock-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Código</th>
+                    <th>Categoría</th>
+                    <th>Cantidad</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Batería 12V</td>
+                    <td>ACME</td>
+                    <td>PowerMax</td>
+                    <td>2024</td>
+                    <td>BAT-001</td>
+                    <td>Eléctricos</td>
+                    <td>200 <span title="Stock al máximo" style="color: #4ecb8f; font-size: 18px;">✔️</span></td>
+                    <td style="text-align: center; display: flex; gap: 8px; align-items: center; justify-content: center;">
+                        <!-- Botón editar (icono lápiz SVG) -->
+                        <button title="Editar" class="icon-btn" style="background: none; border: none; cursor: pointer;">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19.5 3 21l1.5-4L16.5 3.5z"/></svg>
+                        </button>
+                        <!-- Botón ver detalles (icono ojo SVG) -->
+                        <button title="Ver más detalles" class="icon-btn" style="background: none; border: none; cursor: pointer;">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2.05 12a9.94 9.94 0 0 1 19.9 0 9.94 9.94 0 0 1-19.9 0z"/></svg>
+                        </button>
+                        <!-- Switch deshabilitar -->
+                        <label class="switch" title="Deshabilitar">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </td>
+                </tr>
+                <!-- Puedes replicar la fila anterior para más productos -->
+                </tr>
+                <tr>
+                    <td>Filtro de aceite</td>
+                    <td>OilPro</td>
+                    <td>OP-200</td>
+                    <td>2023</td>
+                    <td>FIL-002</td>
+                    <td>Motor</td>
+                    <td>3 <span title="¡Stock casi agotado!" style="color: #FFD600; font-size: 18px;">⚠️</span></td>
+                    <td style="text-align: center;">
+                      
+                </tr>
+                <tr>
+                    <td>Pastillas de freno</td>
+                    <td>BrakeMaster</td>
+                    <td>BM-400</td>
+                    <td>2022</td>
+                    <td>FRE-003</td>
+                    <td>Frenos</td>
+                    <td>0 <span title="¡Stock agotado!" style="color: #FF3B30; font-size: 18px;">❌</span></td>
+                    <td style="text-align: center;">
+                        
+                </tr>
+                <tr>
+                    <td>Amortiguador trasero</td>
+                    <td>SuspensionPro</td>
+                    <td>SP-TRS</td>
+                    <td>2023</td>
+                    <td>SUS-004</td>
+                    <td>Suspensión</td>
+                    <td>40</td>
+                    <td style="text-align: center;">
+                       
+                    </td>
+                </tr>
+                <tr>
+                    <td>Espejo retrovisor</td>
+                    <td>VisionPlus</td>
+                    <td>VP-MIR</td>
+                    <td>2024</td>
+                    <td>ESP-005</td>
+                    <td>Carrocería</td>
+                    <td>12</td>
+                    <td style="text-align: center;">
+                       
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

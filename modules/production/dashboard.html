@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    
+
+    <!--styles-->
+    <link rel="stylesheet" href="../../components/styles/general.css">
+    <link rel="stylesheet" href="../../components/styles/mainPage/main.css">
+    <link rel="stylesheet" href="../../components/styles/mainPage/dashboard.css">
+    
+
+</head>
+<body>
+    <aside>
+        <div class="logo-container">
+            <img src="../../resources/img/Inversiones Multimarcas TRC 16.png" alt="" srcset="">
+        </div>
+        <nav class="nav-bar">
+            <ul class="list-element">
+                <li class="list-item"><a href="#" class="link">Dashboard</a></li>
+                <li class="list-item">Inventario
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="#" class="link">Stock</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Nuevo producto</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Entradas de productos</a></li>
+                        <li class="sublist-item"><a href="#" class="link">salida de productos</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Movimientos</a></li>
+                    </ul>
+                </li>
+                <li class="list-item">Libro C/P
+                    <ul class="sublist">
+                        <li class="sublist-item" style="color: white;">Clientes
+                            <ul class="sublist">
+                                <li class="sublist-item"><a href="#" class="link">Nuevo cliente</a></li>
+                                <li class="sublist-item"><a href="#" class="link">Listado</a></li>
+                            </ul>
+                        </li>
+                        <li class="sublist-item" style="color: white;">Proveedores
+                            <ul class="sublist">
+                                <li class="sublist-item"><a href="#" class="link">Nuevo proveedor</a></li>
+                                <li class="sublist-item"><a href="#" class="link">Listado</a></li>
+                            </ul>
+                        </li>
+                        </li>
+                    </ul>
+                </li>
+                <li class="list-item">Reportes
+                </li>
+                <li class="list-item">Usuarios
+                    <ul class="sublist">
+                        <li class="sublist-item"><a href="#" class="link">Nuevo usuario</a></li>
+                        <li class="sublist-item"><a href="#" class="link">Lista de Usuarios</a></li>
+                    </ul>
+                </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <footer class="sidebar-footer">
+            <small style="color: #aaa; display: block; text-align: center; margin: 30px 0 10px 0; font-size: 12px;">&copy; 2025 Inversiones Multimarcas TRC. Todos los derechos reservados.</small>
+        </footer>
+    </aside>
+    <div class="content">
+        <header>
+            <div class="control-center">
+                <div class="user">
+                    <img src="../../resources/ico/User.png" alt="" srcset="">
+                    <div class="userInfo">
+                        <label for="" class="tag Username">Admin</label>
+                        <div class="userFunctions">
+                            <p>ID: </p><label for="" class="id">12345678900</label>
+                        </div>
+                        <button type="button" class="exit">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="content-container" style="width: 100%; height: 100%; padding: 0; margin: 0; border: none;">
+            <iframe id="main-iframe" src="" frameborder="0" style="width: 100%; height: 100vh; background: transparent;"></iframe>
+        </div>
+    </div>
+<script>
+// Cambia el src del iframe según la navegación
+function setIframeSrc(src) {
+    document.getElementById('main-iframe').src = src;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Dashboard principal
+    const dashboardLink = document.querySelector('.list-item .link');
+    if (dashboardLink) {
+        dashboardLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            setIframeSrc('inventory/productos.html');
+        });
+    }
+
+    // Submenú Inventario
+    const sublistLinks = document.querySelectorAll('.list-item:nth-child(2) .sublist-item .link');
+    const sublistSrcs = [
+        'inventory/stock.html',
+        'inventory/registrar.html',
+        'inventory/entrada.html',
+        'inventory/salidas.html',
+        'inventory/movements.html'
+    ];
+    sublistLinks.forEach((link, idx) => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            setIframeSrc(sublistSrcs[idx]);
+        });
+    });
+
+    // Submenú Libro C/P - Clientes
+    const clienteLinks = document.querySelectorAll('.list-item:nth-child(3) .sublist > .sublist-item:first-child .sublist .sublist-item .link');
+    const clienteSrcs = [
+        'inventory/formulario_cliente.html',
+        'inventory/clientes_lista.html'
+    ];
+    clienteLinks.forEach((link, idx) => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            setIframeSrc(clienteSrcs[idx]);
+        });
+    });
+
+    // Submenú Libro C/P - Proveedores
+    const proveedorLinks = document.querySelectorAll('.list-item:nth-child(3) .sublist > .sublist-item:nth-child(2) .sublist .sublist-item .link');
+    const proveedorSrcs = [
+        'inventory/formulario_proveedor.html',
+        'inventory/proveedores_lista.html'
+    ];
+    proveedorLinks.forEach((link, idx) => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            setIframeSrc(proveedorSrcs[idx]);
+        });
+    });
+
+    // Submenú Usuarios
+    const usuarioLinks = document.querySelectorAll('.list-item:nth-child(5) .sublist-item .link');
+    const usuarioSrcs = [
+        'inventory/formulario_usuario.html',
+        'inventory/usuarios_lista.html'
+    ];
+    usuarioLinks.forEach((link, idx) => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            setIframeSrc(usuarioSrcs[idx]);
+        });
+    });
+
+    // Reportes
+    const reportesLink = document.querySelector('.list-item:nth-child(4)');
+    if (reportesLink) {
+        reportesLink.addEventListener('click', function(e) {
+            setIframeSrc('inventory/reportes.html');
+        });
+    }
+
+    // Cargar vista por defecto
+    setIframeSrc('inventory/productos.html');
+});
+</script>
+</body>
+</html>
